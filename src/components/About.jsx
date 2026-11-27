@@ -1,65 +1,7 @@
 // src/components/About.jsx
-import React, { useEffect } from 'react';
-
-const skillItems = [
-  { skill: 'HTML5', icon: 'fab fa-html5', category: 'dev' },
-  { skill: 'CSS3', icon: 'fab fa-css3-alt', category: 'dev' },
-  { skill: 'JavaScript', icon: 'fab fa-js-square', category: 'dev' },
-  { skill: 'React.js', icon: 'fab fa-react', category: 'dev' },
-  { skill: 'Node.js', icon: 'fab fa-node-js', category: 'dev' },
-  { skill: 'Python', icon: 'fab fa-python', category: 'dev' },
-  { skill: 'JAVA', icon: 'fab fa-java', category: 'dev' },
-  { skill: 'MongoDB', icon: 'fas fa-database', category: 'dev' },
-  { skill: 'MySQL', icon: 'fas fa-database', category: 'dev' },
-  { skill: 'Firebase', icon: 'fas fa-fire', category: 'dev' },
-  { skill: 'Git', icon: 'fab fa-git-alt', category: 'dev' },
-  { skill: 'GitHub', icon: 'fab fa-github', category: 'dev' },
-  { skill: 'VS Code', icon: 'fas fa-code', category: 'dev' },
-  { skill: 'JIRA', icon: 'fas fa-tasks', category: 'dev' },
-  { skill: 'Netlify', icon: 'fas fa-cloud', category: 'dev' },
-  { skill: 'Linux Kernel', icon: 'fab fa-linux', category: 'security' },
-  { skill: 'Kali Linux', icon: 'fab fa-linux', category: 'security' },
-  { skill: 'C', icon: 'fas fa-terminal', category: 'security' },
-  { skill: 'Bash', icon: 'fas fa-terminal', category: 'security' },
-  { skill: 'Nmap', icon: 'fas fa-search', category: 'networking' },
-  { skill: 'Wireshark', icon: 'fas fa-network-wired', category: 'networking' },
-  { skill: 'Burp Suite', icon: 'fas fa-bug', category: 'security' },
-  { skill: 'Metasploit', icon: 'fas fa-bolt', category: 'security' },
-  { skill: 'Aircrack-ng', icon: 'fas fa-wifi', category: 'networking' },
-  { skill: 'John the Ripper', icon: 'fas fa-key', category: 'security' },
-  { skill: 'OWASP ZAP', icon: 'fas fa-shield-virus', category: 'security' },
-  { skill: 'Docker', icon: 'fab fa-docker', category: 'security' },
-  { skill: 'Cybersecurity', icon: 'fas fa-shield-alt', category: 'security' },
-  { skill: 'Ethical Hacking', icon: 'fas fa-user-secret', category: 'security' },
-  { skill: 'Networking', icon: 'fas fa-network-wired', category: 'networking' },
-  { skill: 'Vulnerability Assessment', icon: 'fas fa-bug', category: 'security' }
-];
+import React from 'react';
 
 const About = () => {
-  useEffect(() => {
-    const skillCategories = document.querySelectorAll('.skill-category');
-    const skillCards = document.querySelectorAll('.skill-card');
-
-    const applyCategoryFilter = (selectedCategory) => {
-      skillCategories.forEach((category) => {
-        category.classList.toggle('active', category.dataset.category === selectedCategory);
-      });
-
-      skillCards.forEach((card) => {
-        const shouldShow = selectedCategory === 'all' || card.dataset.category === selectedCategory;
-        card.style.display = shouldShow ? 'flex' : 'none';
-      });
-    };
-
-    skillCategories.forEach((category) => {
-      category.addEventListener('click', () => {
-        applyCategoryFilter(category.dataset.category);
-      });
-    });
-
-    applyCategoryFilter('all');
-  }, []);
-
   return (
     <section className="container about" id="about">
       <div className="main-title">
@@ -100,27 +42,6 @@ const About = () => {
                 <p className="large-text">{item.number}</p>
                 <p className="small-text">{item.label}</p>
               </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className="about-stats">
-        <h4 className="stat-title">My Skills</h4>
-        <div className="skills-categories">
-          <button className="skill-category active" data-category="all">All Skills</button>
-          <button className="skill-category" data-category="dev">Development</button>
-          <button className="skill-category" data-category="security">Security</button>
-          <button className="skill-category" data-category="networking">Networking</button>
-        </div>
-
-        <div className="skill-cards">
-          {skillItems.map((item, index) => (
-            <div className="skill-card" data-category={item.category} key={index}>
-              <div className="skill-icon">
-                <i className={item.icon}></i>
-              </div>
-              <span className="skill-name">{item.skill}</span>
             </div>
           ))}
         </div>
