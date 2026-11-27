@@ -3,67 +3,81 @@ import React, { useState } from 'react';
 const projects = [
   {
     title: 'RweezyOS',
-    tech: 'Linux Kernel, C, Rust, Bash, Python, GRUB, systemd, Docker',
-    role: 'Systems Engineer / Linux Developer',
-    impact: 'Built a custom Linux distribution focused on operating-system development, kernel internals, and low-level system engineering.',
+    tech: 'Linux, C, BusyBox, Bash, QEMU',
+    role: 'Systems Developer',
+    summary:
+      'Developed a minimal Linux distribution with a custom kernel interface, an initramfs boot flow, and DHCP networking for QEMU.',
     image: 'img/rweezyos.png',
     github: 'https://github.com/RihanMujawar/rweezyos',
-    desc: 'Custom Linux distribution with reusable build workflows, system service integration, and kernel/userspace interaction improvements.',
+    description:
+      'Automated the kernel and root filesystem build pipeline, then documented image creation, boot configuration, and the /proc/rweezy interface.'
   },
   {
-    title: 'LLM From Scratch',
+    title: 'Transformer Training Study',
     image: 'img/llm-from-scrach.png',
-    tech: 'Python, PyTorch, Transformers, CUDA',
-    role: 'AI/ML Developer',
-    impact: 'Implemented an end-to-end transformer training pipeline, including pretraining, fine-tuning, and post-training experimentation.',
+    tech: 'Python, PyTorch, Tokenization',
+    role: 'Machine Learning Study',
+    summary:
+      'Studied a reference implementation of a decoder-only Transformer, covering tokenization, pretraining, text generation, and evaluation.',
     github: 'https://github.com/RihanMujawar/train-llm-from-scratch',
-    desc: 'Transformer-based language model development covering tokenization, attention layers, evaluation, and alignment workflows.',
+    description:
+      'A working fork used to examine the training pipeline and the practical details of building and evaluating a small language model.'
   },
   {
     title: 'Rweezy',
     image: 'img/rweezy.png',
-    tech: 'React 19, TypeScript, Kotlin, Jetpack Compose, Node.js, PostgreSQL, Docker, Twilio, Mapbox',
-    role: 'Full-Stack Developer / Team Lead',
-    impact: 'Architected a distributed multi-service marketplace with geolocation discovery, live tracking, secure authentication, and Dockerized deployment.',
-    github: 'https://github.com/RihanMujawar/rweezy',
-    desc: 'Microservices-based marketplace combining a React web frontend, native Android app, and secure backend services.',
-  },
-  {
-    title: 'End-to-End Encrypted Messaging App',
-    image: 'img/e2ee.png',
-    tech: 'Node.js, WebSockets, MongoDB, Web Crypto API, ECDH, AES-GCM, HKDF',
-    role: 'Backend Developer / Security Engineer',
-    impact: 'Developed a real-time secure messaging platform with client-side encryption, low-latency delivery, and optimized storage.',
-    github: 'https://github.com/RihanMujawar/e2ee',
-    desc: 'Real-time messaging application focused on E2EE using Web Crypto, ECDH, AES-GCM, and secure MongoDB schema design.',
-  },
-  {
-    title: 'My AI 007',
-    image: 'img/port3.png',
-    tech: 'Python, Gemini API, React, JavaScript',
+    tech: 'React 19, TypeScript, Kotlin, Node.js, PostgreSQL, Prisma, Socket.io',
     role: 'Full-Stack Developer',
-    impact: 'Built a hands-free AI personal assistant with voice-driven commands, local automation, and interactive web controls.',
-    github: 'https://github.com/RihanMujawar/AI007/',
-    desc: 'AI desktop assistant combining Python automation, Gemini API integration, and a React-based frontend.',
+    summary:
+      'Built a multi-service delivery platform with role-based access, real-time order updates, location search, and separate customer and rider workflows.',
+    github: 'https://github.com/RihanMujawar/rweezy',
+    description:
+      'Coordinated the React web client, native Android app, and Node.js backend around a shared PostgreSQL schema with containerised deployment.'
   },
   {
-    title: 'AI Personal Assistant',
+    title: 'Encrypted Messaging App',
+    image: 'img/e2ee.png',
+    tech: 'React, Node.js, Express, MongoDB, Socket.io',
+    role: 'Full-Stack Developer',
+    summary:
+      'Implemented end-to-end encrypted messaging using X3DH key exchange, the Double Ratchet protocol, AES-256-GCM, and HMAC-SHA256.',
+    github: 'https://github.com/RihanMujawar/e2ee',
+    description:
+      'Includes client-side key storage in IndexedDB, real-time message delivery, and MongoDB records for users, sessions, and encrypted messages.'
+  },
+  {
+    title: 'Gemini Chat Interface',
+    image: 'img/port3.png',
+    tech: 'React, Gemini API',
+    role: 'Front-End Developer',
+    summary:
+      'Built a responsive chat interface that sends user messages to the Gemini API and presents responses in a conversation view.',
+    github: 'https://github.com/RihanMujawar/AI007/',
+    description:
+      'A focused API integration exercise covering request handling, loading states, and conversation state management.'
+  },
+  {
+    title: 'Linux Voice Assistant',
     image: 'img/port4.png',
-    tech: 'Python, Gemini API',
-    role: 'Backend Developer',
-    impact: 'Automated daily tasks and enabled natural-language system workflows for a more efficient user experience.',
+    tech: 'Python, Gemini API, Linux',
+    role: 'Developer',
+    summary:
+      'Built a Linux-compatible voice assistant for application control, web search, system commands, and Gemini-based question answering.',
     github: 'https://github.com/RihanMujawar/personal-AI-assistant',
-    desc: 'Voice-enabled personal assistant built in Python using Gemini APIs for local automation and task execution.',
+    description:
+      'Supports wake-word activation, text-to-speech responses, command history, and PDF export of responses.'
   },
   {
     title: 'Portfolio Website',
     image: 'img/portfolio.png',
-    tech: 'React, CSS',
-    role: 'Full-Stack Developer',
-    impact: 'Showcases projects, skills, and experience in a modern, responsive portfolio layout.',
+    tech: 'React, CSS, Netlify',
+    role: 'Developer',
+    summary:
+      'Designed and deployed a responsive portfolio site presenting project work, certifications, education, and contact details.',
     github: 'https://github.com/RihanMujawar/my-portfolio/tree/main',
     live: 'https://rehan07.netlify.app/',
-    desc: 'Personal portfolio built to highlight technical work, projects, certifications, and contact information.',
+    description:
+      'Includes section navigation, theme switching, and accessible project card interactions across desktop and mobile layouts.'
   }
 ];
 
@@ -78,22 +92,17 @@ const Portfolio = () => {
     <section className="container" id="portfolio">
       <div className="main-title">
         <h2>
-          My <span>Projects</span>
-          <span className="bg-text">Portfolio</span>
+          Selected <span>Projects</span>
+          <span className="bg-text">Work</span>
         </h2>
       </div>
       <p className="port-text">
-        Selected work across full-stack development, security engineering, AI systems, and Linux-based projects.
+        A selection of work in full-stack development, systems engineering, applied security, and machine
+        learning. Each entry links to its source repository.
       </p>
-      <div className="portfolio-blurb">
-        <p>
-          Driven by a passion to build secure, scalable, and user-focused solutions. I enjoy turning ideas into
-          reliable digital products backed by strong engineering fundamentals.
-        </p>
-      </div>
       <div className="portfolios">
         {projects.map((project, index) => (
-          <div className={`portfolio-item ${activeProject === index ? 'active' : ''}`} key={index}>
+          <article className={`portfolio-item ${activeProject === index ? 'active' : ''}`} key={index}>
             <div
               className="image"
               onClick={() => handleProjectToggle(index)}
@@ -105,31 +114,47 @@ const Portfolio = () => {
               }}
               role="button"
               tabIndex={0}
+              aria-expanded={activeProject === index}
+              aria-label={`Show details for ${project.title}`}
             >
               <img src={project.image} alt={project.title} />
               <div className="hover-items">
                 <h3>{project.title}</h3>
                 <div className="project-details">
                   <p className="tech-stack"><i className="fas fa-code"></i> {project.tech}</p>
-                  <p className="role"><i className="fas fa-user"></i> {project.role}</p>
-                  <p className="impact"><i className="fas fa-chart-line"></i> {project.impact}</p>
+                  <p className="role"><i className="fas fa-user-tie"></i> {project.role}</p>
+                  <p className="summary"><i className="fas fa-info-circle"></i> {project.summary}</p>
                 </div>
                 <div className="icons">
                   {project.github && (
-                    <a href={project.github} className="icon" target="_blank" rel="noreferrer">
+                    <a
+                      href={project.github}
+                      className="icon"
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`View ${project.title} source on GitHub`}
+                      onClick={(event) => event.stopPropagation()}
+                    >
                       <i className="fab fa-github"></i>
                     </a>
                   )}
                   {project.live && (
-                    <a href={project.live} className="icon" target="_blank" rel="noreferrer">
+                    <a
+                      href={project.live}
+                      className="icon"
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`View ${project.title} live site`}
+                      onClick={(event) => event.stopPropagation()}
+                    >
                       <i className="fas fa-external-link-alt"></i>
                     </a>
                   )}
                 </div>
               </div>
             </div>
-            {project.desc && <p className="project-desc">{project.desc}</p>}
-          </div>
+            <p className="project-description">{project.description}</p>
+          </article>
         ))}
       </div>
     </section>

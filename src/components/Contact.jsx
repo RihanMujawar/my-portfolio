@@ -33,82 +33,151 @@ const Contact = () => {
       <div className="contact-container">
         <div className="main-title">
           <h2>
-            Contact <span>Me</span>
-            <span className="bg-text">Contact</span>
+            Contact <span>Details</span>
+            <span className="bg-text">Enquiries</span>
           </h2>
         </div>
+
         <div className="contact-content-con">
-          {/* Left Side */}
           <div className="left-contact">
-            <h4>Let's build something secure together</h4>
-            <p>
-              Got a project in mind? Let's talk about building secure, scalable applications that stand the test of time.
+            <h4>Get in Touch</h4>
+            <p className="contact-intro">
+              For project enquiries, collaborations, or technical discussions, please use the form or the
+              contact details below.
             </p>
+
             <div className="contact-info">
               <div className="contact-item">
-                <div className="icon"><i className="fas fa-map-marker-alt"></i><span>Location : </span></div>
-                <p>India , Karnataka , Terdal:587315</p>
+                <span className="contact-icon-badge"><i className="fas fa-map-marker-alt"></i></span>
+                <div>
+                  <span className="contact-label">Location</span>
+                  <p>Terdal, Karnataka, India - 587315</p>
+                </div>
               </div>
+
               <div className="contact-item">
-                <div className="icon"><i className="fas fa-envelope"></i><span>Email : </span></div>
-                <p>rehan.learning@hotmail.com</p>
+                <span className="contact-icon-badge"><i className="fas fa-envelope"></i></span>
+                <div>
+                  <span className="contact-label">Email</span>
+                  <p>
+                    <a href="mailto:rehan.learning@hotmail.com">rehan.learning@hotmail.com</a>
+                  </p>
+                </div>
               </div>
+
               <div className="contact-item">
-                <div className="icon"><i className="fas fa-user-graduate"></i><span>Education :</span></div>
-                <p>Diploma in CSE, GPT Mudhol</p>      
+                <span className="contact-icon-badge"><i className="fas fa-phone"></i></span>
+                <div>
+                  <span className="contact-label">Mobile</span>
+                  <p><a href="tel:+916362197300">+91 6362197300</a></p>
+                </div>
               </div>
+
               <div className="contact-item">
-                <div className="icon"><i className="fas fa-phone"></i><span>Mobile : </span></div>
-                <p>+91 6362197300</p>
+                <span className="contact-icon-badge"><i className="fas fa-user-graduate"></i></span>
+                <div>
+                  <span className="contact-label">Education</span>
+                  <p>Diploma in Computer Science, GPT Mudhol</p>
+                </div>
               </div>
+
               <div className="contact-item">
-                <div className="icon"><i className="fas fa-globe-africa"></i><span>Languages :</span></div>
-                <p>English , Kannada , Hindi</p>
+                <span className="contact-icon-badge"><i className="fas fa-language"></i></span>
+                <div>
+                  <span className="contact-label">Languages</span>
+                  <p>English, Kannada, Hindi</p>
+                </div>
               </div>
             </div>
-            <div className="contact-icons"> 
-              <div className="contact-icon">
-                <a href="https://twitter.com" target="_blank" rel="noreferrer">
-                  <i className="fab fa-twitter"></i>
-                </a>
-                <a href="https://github.com/RihanMujawar" target="_blank" rel="noreferrer">
-                  <i className="fab fa-github"></i>
-                </a>
-                <a href="https://www.instagram.com/sudo_rehan/" target="_blank" rel="noreferrer">
-                  <i className="fab fa-instagram"></i>
-                </a>
-                <a href="https://www.linkedin.com/in/rehan-i-mujawar?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noreferrer">
-                  <i className="fab fa-linkedin"></i>
-                </a>
-              </div>
+
+            <div className="contact-socials">
+              <a
+                href="https://github.com/RihanMujawar"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub profile"
+              >
+                <i className="fab fa-github"></i>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/rehan-i-mujawar"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn profile"
+              >
+                <i className="fab fa-linkedin"></i>
+              </a>
+              <a
+                href="https://www.instagram.com/sudo_rehan/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Instagram profile"
+              >
+                <i className="fab fa-instagram"></i>
+              </a>
             </div>
           </div>
 
-          {/* Right Side */}
           <div className="right-contact">
             <form ref={formRef} onSubmit={handleSubmit} className="contact-form">
+              <div className="form-heading">
+                <h4>Send a Message</h4>
+                <p>Please include a short overview of your requirement.</p>
+              </div>
+
               <div className="input-control i-c-2">
-                <input type="text" name="name" required placeholder="Your Name" />
-                <input type="email" name="email" required placeholder="Your Email" />
+                <div className="field">
+                  <label htmlFor="contact-name">Name</label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    name="name"
+                    autoComplete="name"
+                    required
+                    placeholder="Your full name"
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="contact-email">Email</label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    name="email"
+                    autoComplete="email"
+                    required
+                    placeholder="you@example.com"
+                  />
+                </div>
               </div>
+
               <div className="input-control">
-                <textarea name="message" rows="8" placeholder="Message Here..." required></textarea>
+                <div className="field">
+                  <label htmlFor="contact-message">Message</label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows="7"
+                    required
+                    placeholder="Write your message..."
+                  ></textarea>
+                </div>
               </div>
+
               <div className="submit-btn">
                 <button type="submit" className="main-btn contact-btn" disabled={loading}>
-                  <span className="btn-text">{loading ? "Sending..." : "Let's Connect"}</span>
+                  <span className="btn-text">{loading ? 'Sending...' : 'Send Message'}</span>
                   <span className="btn-icon"><i className="fas fa-paper-plane"></i></span>
                 </button>
               </div>
-              {/* ✅ Status message */}
+
               {status === 'SUCCESS' && (
-                <p style={{ color: 'limegreen', marginTop: '1rem' }}>
-                  Message sent successfully!
+                <p className="form-status success" role="status">
+                  Your message has been sent successfully.
                 </p>
               )}
               {status === 'ERROR' && (
-                <p style={{ color: 'red', marginTop: '1rem' }}>
-                  ❌ Oops! Something went wrong, try again later.
+                <p className="form-status error" role="alert">
+                  The message could not be sent. Please try again later.
                 </p>
               )}
             </form>
