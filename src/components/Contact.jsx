@@ -1,14 +1,160 @@
 // src/components/Contact.jsx
-import React, { useState, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import emailjs from '@emailjs/browser';
+
+const HANDLE_SIZE = 40;
+const TRACK_PADDING = 4;
+const COMPLETE_THRESHOLD = 92;
+
+const SlideToSend = ({ onSend, sending }) => {
+  const trackRef = useRef(null);
+  const resetTimer = useRef(null);
+  const completedRef = useRef(false);
+  const [progress, setProgress] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const [trackWidth, setTrackWidth] = useState(0);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return undefined;
+
+    const measure = () => setTrackWidth(track.clientWidth);
+    measure();
+
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null;
+    observer?.observe(track);
+
+    return () => {
+      observer?.disconnect();
+      window.clearTimeout(resetTimer.current);
+    };
+  }, []);
+
+  const travel = Math.max(trackWidth - HANDLE_SIZE - TRACK_PADDING * 2, 0);
+  const offset = (travel * progress) / 100;
+
+  const progressFromClientX = (clientX) => {
+    const track = trackRef.current;
+    if (!track || travel <= 0) return 0;
+
+    const rect = track.getBoundingClientRect();
+    const moved = clientX - rect.left - TRACK_PADDING - HANDLE_SIZE / 2;
+    return Math.min(Math.max((moved / travel) * 100, 0), 100);
+  };
+
+  const complete = async () => {
+    if (completedRef.current || sending) return;
+    completedRef.current = true;
+    setProgress(100);
+    setDragging(false);
+
+    try {
+      await onSend();
+    } finally {
+      resetTimer.current = window.setTimeout(() => {
+        setProgress(0);
+        completedRef.current = false;
+        resetTimer.current = null;
+      }, 600);
+    }
+  };
+
+  const handlePointerDown = (event) => {
+    if (sending || completedRef.current) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    setDragging(true);
+    setProgress(progressFromClientX(event.clientX));
+  };
+
+  const handlePointerMove = (event) => {
+    if (!dragging || sending || completedRef.current) return;
+    const next = progressFromClientX(event.clientX);
+    setProgress(next);
+    if (next >= 96) complete();
+  };
+
+  const handlePointerUp = (event) => {
+    if (!dragging || completedRef.current) return;
+    const next = progressFromClientX(event.clientX);
+    setDragging(false);
+    if (next >= COMPLETE_THRESHOLD) {
+      complete();
+    } else {
+      setProgress(0);
+    }
+  };
+
+  const handleLostPointerCapture = () => {
+    if (completedRef.current) return;
+    setDragging(false);
+    setProgress(0);
+  };
+
+  const handleKeyDown = (event) => {
+    if (sending || completedRef.current) return;
+
+    if (event.key === 'Enter' || event.key === ' ' || event.key === 'End') {
+      event.preventDefault();
+      complete();
+      return;
+    }
+
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      const next = Math.min(progress + 20, 100);
+      setProgress(next);
+      if (next >= COMPLETE_THRESHOLD) complete();
+    }
+
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      setProgress(Math.max(progress - 20, 0));
+    }
+  };
+
+  const isDisabled = sending || completedRef.current;
+
+  return (
+    <div
+      ref={trackRef}
+      className={`slide-to-send ${dragging ? 'dragging' : ''} ${isDisabled ? 'disabled' : ''}`}
+      role="slider"
+      tabIndex={0}
+      aria-label="Slide to send message"
+      aria-keyshortcuts="ArrowRight ArrowLeft End Enter"
+      title="Drag right or press Arrow Right to send"
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={Math.round(progress)}
+      aria-valuetext={sending ? 'Sending message' : `${Math.round(progress)} percent`}
+      aria-disabled={isDisabled}
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={handlePointerUp}
+      onPointerCancel={handleLostPointerCapture}
+      onLostPointerCapture={handleLostPointerCapture}
+      onKeyDown={handleKeyDown}
+    >
+      <span className="slide-progress" style={{ width: `${offset}px` }} />
+      <span className="slide-label">
+        {sending ? 'Sending message...' : completedRef.current ? 'Message sent' : 'Slide to send'}
+      </span>
+      <span className="slide-handle" style={{ transform: `translateX(${offset}px)` }}>
+        <i className={sending ? 'fas fa-spinner fa-spin' : 'fas fa-arrow-right'}></i>
+      </span>
+    </div>
+  );
+};
 
 const Contact = () => {
   const [status, setStatus] = useState('');
   const [loading, setLoading] = useState(false);
   const formRef = useRef(null);
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const sendMessage = async () => {
+    const form = formRef.current;
+    if (!form || !form.reportValidity()) return;
+
     setStatus('');
     setLoading(true);
 
@@ -17,9 +163,9 @@ const Contact = () => {
     const PUBLIC_KEY = process.env.REACT_APP_EMAILJS_PUBLIC_KEY || 'yE7ZA2HRy_JFZ7ZKU';
 
     try {
-      await emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, formRef.current, PUBLIC_KEY);
+      await emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, form, PUBLIC_KEY);
       setStatus('SUCCESS');
-      formRef.current.reset();
+      form.reset();
     } catch (err) {
       console.error('EmailJS error:', err);
       setStatus('ERROR');
@@ -59,9 +205,7 @@ const Contact = () => {
                 <span className="contact-icon-badge"><i className="fas fa-envelope"></i></span>
                 <div>
                   <span className="contact-label">Email</span>
-                  <p>
-                    <a href="mailto:rehan.learning@hotmail.com">rehan.learning@hotmail.com</a>
-                  </p>
+                  <p><a href="mailto:rehan.learning@hotmail.com">rehan.learning@hotmail.com</a></p>
                 </div>
               </div>
 
@@ -119,7 +263,7 @@ const Contact = () => {
           </div>
 
           <div className="right-contact">
-            <form ref={formRef} onSubmit={handleSubmit} className="contact-form">
+            <form ref={formRef} onSubmit={(event) => event.preventDefault()} className="contact-form">
               <div className="form-heading">
                 <h4>Send a Message</h4>
                 <p>Please include a short overview of your requirement.</p>
@@ -164,10 +308,7 @@ const Contact = () => {
               </div>
 
               <div className="submit-btn">
-                <button type="submit" className="main-btn contact-btn" disabled={loading}>
-                  <span className="btn-text">{loading ? 'Sending...' : 'Send Message'}</span>
-                  <span className="btn-icon"><i className="fas fa-paper-plane"></i></span>
-                </button>
+                <SlideToSend onSend={sendMessage} sending={loading} />
               </div>
 
               {status === 'SUCCESS' && (
