@@ -158,9 +158,9 @@ const Contact = () => {
     setStatus('');
     setLoading(true);
 
-    const SERVICE_ID = process.env.REACT_APP_EMAILJS_SERVICE_ID || 'service_jqs2fdg';
-    const TEMPLATE_ID = process.env.REACT_APP_EMAILJS_TEMPLATE_ID || 'template_86oy7yi';
-    const PUBLIC_KEY = process.env.REACT_APP_EMAILJS_PUBLIC_KEY || 'yE7ZA2HRy_JFZ7ZKU';
+    const SERVICE_ID = process.env.REACT_APP_EMAILJS_SERVICE_ID || 'service_cqmg4gb';
+    const TEMPLATE_ID = process.env.REACT_APP_EMAILJS_TEMPLATE_ID || 'template_srvs8yf';
+    const PUBLIC_KEY = process.env.REACT_APP_EMAILJS_PUBLIC_KEY || 'HEqt_C7U-vU6Zz9uc';
 
     try {
       await emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, form, PUBLIC_KEY);
