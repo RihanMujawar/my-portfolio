@@ -110,6 +110,11 @@ const About = () => {
             year: '2022',
             degree: '10th Grade',
             school: 'MAM School, Terdal'
+          },
+                    {
+            year: '2026 - 2029',
+            degree: 'computer science engineering (cybersecurity)/BE',
+            school: 'VTU Constituent Engineering College, Gokak'
           }
         ].map((edu, index) => (
           <div className="timeline-item" key={index}>
@@ -127,7 +132,13 @@ const About = () => {
       <div className="timeline">
         {[
           {
-            date: '2025 - Present',
+            date: '2026 - present',
+            title: 'engineering student ',
+            place: 'VTU Constituent Engineering College, Gokak',
+            about: 'Pursuing a Bachelor of Engineering in Computer Science with a focus on cybersecurity, aiming to deepen knowledge in secure software development, network security, and ethical hacking.'
+          },
+          {
+            date: '2025 - 2026',
             title: 'Full-Stack Developer & Cybersecurity Enthusiast',
             place: 'Independent Projects',
             about: 'Building secure, scalable applications and continuing hands-on experimentation in systems engineering, AI, and distributed architectures.'
